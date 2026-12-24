@@ -184,14 +184,14 @@ results in two formats without manually creating reports.
 
 For detailed financial analysis, further calculations and record-keeping.
 
-![Excel Report Preview](assets/excel-report.png)
+![Excel Report Preview](Assets/excel-report.png)
 
 ### PowerPoint Presentation
 
 For presenting key findings and promotional recommendations
 to management and stakeholders.
 
-![PowerPoint Report Preview](assets/powerpoint-report.png)
+![PowerPoint Report Preview](Assets/powerpoint-report.png)
 
 ---
 ## 08. Technical Documentation
