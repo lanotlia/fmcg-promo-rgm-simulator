@@ -122,6 +122,9 @@ No coding or advanced financial knowledge is required.
 
 [**Step into Ada's shoes and try the simulator →**](https://fmcg-promo-rgm-simulator.streamlit.app/)
 
+> [!NOTE]
+> The live app comes pre-loaded with standard Nigerian beverage categories 
+> and regional territories for realistic testing
 ---
 
 ## 04. Why I Built This
@@ -174,6 +177,22 @@ profitability, ROI and break-even volume.
 > affects profitability.
 
 ---
+## 06. Understanding Your Results
+
+| Metric | What it means |
+|---|---|
+| **Promo Net Sales** | Revenue generated after applying the discount. |
+| **Net Profit Impact** | How much more or less profit you make compared to normal trading. |
+| **Promo ROI** | How much you gain or lose for every ₦1 invested in the promotion. |
+| **Break-even Uplift** | The minimum increase in sales volume needed to cover promotional costs. |
+| **True Net Uplift** | The actual increase in sales volume after accounting for forward-buying. |
+
+> [!TIP]
+> Start with Net Profit Impact. A positive value means the promotion
+> generates additional profit, while a negative value means you would
+> have earned more without it.
+
+---
 
 ## 07. Automated Reporting
 
@@ -206,6 +225,9 @@ to management and stakeholders.
 | Pandas | Data manipulation and analysis |
 | OpenPyXL | Automated Excel reporting |
 | python-pptx | Automated PowerPoint generation |
+| NumPy | Vectorized conditional math, break-even thresholds, and zero-division guards |
+| Altair |Interactive web visualizations with conditional styling and hover tooltips |
+| Matplotlib | generates the chart images inside PowerPoint export |
 
 </details>
 
@@ -271,7 +293,7 @@ and building tools that help businesses make smarter commercial decisions.
 
 [LinkedIn](https://www.linkedin.com/in/amarachi-akaniro-priscilla/) •
 [GitHub](https://github.com/lanotlia) •
-[Email](mailto:priscillakniro@gmail.com)
+[Email](mailto:priscillakaniro@gmail.com)
 
 ---
 
