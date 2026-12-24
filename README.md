@@ -194,6 +194,88 @@ to management and stakeholders.
 ![PowerPoint Report Preview](assets/powerpoint-report.png)
 
 ---
+## 08. Technical Documentation
+
+<details>
+<summary><strong>Technology Stack</strong></summary>
+
+| Technology | Purpose |
+|---|---|
+| Python | Business logic and financial calculations |
+| Streamlit | Interactive web application |
+| Pandas | Data manipulation and analysis |
+| OpenPyXL | Automated Excel reporting |
+| python-pptx | Automated PowerPoint generation |
+
+</details>
+
+<details>
+<summary><strong>Calculation Methodology</strong></summary>
+
+The simulator evaluates promotional profitability using
+contribution margins and incremental sales volume.
+
+- **Baseline Profit** = Normal Volume × Normal Contribution Margin
+- **Promotional Profit** = Promotional Volume × Discounted Contribution Margin
+- **Forward-Buying Loss** = Forward-Bought Volume × Normal Contribution Margin
+- **Net Profit Impact** = Promotional Profit − Baseline Profit − Forward-Buying Loss − Activation Costs
+- **Promo ROI (%)** = (Net Profit Impact ÷ Total Promotional Investment) × 100
+
+</details>
+
+<details>
+<summary><strong>Running Locally</strong></summary>
+
+1. Clone the repository.
+2. Install the required dependencies.
+
+    pip install -r requirements.txt
+
+3. Launch the application.
+
+    streamlit run app.py
+
+</details>
+
+<details>
+<summary><strong>Assumptions and Limitations</strong></summary>
+
+- Production costs remain constant throughout the promotion.
+- Sales uplift and forward-buying are user-defined estimates.
+- The model assumes a one-week promotional period.
+- Competitor activity, seasonality and long-term brand effects
+  are excluded.
+- Results depend on the accuracy of the supplied inputs.
+
+</details>
+
+---
+## 09. Future Improvements
+
+- **Scenario Comparison** — Compare multiple promotional strategies side by side.
+- **Sensitivity Analysis** — Visualise how changes in discounts, costs and sales uplift affect profitability.
+- **Historical Data Upload** — Import previous sales data to establish more realistic baselines.
+- **Multi-Product Simulation** — Evaluate promotions across multiple products and pack sizes.
+- **Promotional Forecasting** — Use historical performance to estimate sales uplift and post-promotion dips.
+
+---
+## 10. About the Author
+
+Hi, I'm **Priscilla Akaniro**, a first-class Computer Science graduate
+exploring the intersection of marketing, data analytics and technology.
+
+I'm particularly interested in consumer behaviour, brand strategy
+and building tools that help businesses make smarter commercial decisions.
+
+### Let's Connect
+
+[LinkedIn](https://www.linkedin.com/in/amarachi-akaniro-priscilla/) •
+[GitHub](https://github.com/lanotlia) •
+[Email](mailto:priscillakniro@gmail.com)
+
+---
+
+If you found this project helpful, consider giving it a ⭐
 
 > [!NOTE]
 > This is an independent portfolio project developed after my internship.
