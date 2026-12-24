@@ -153,21 +153,21 @@ So, I built an application that does both.
 Enter your normal weekly sales volume, selling price, variable
 cost per case and fixed promotional expenses.
 
-![Baseline Data Inputs](assets/baseline-inputs.png)
+![Baseline Data Inputs](Assets/baseline-inputs.png)
 
 ### Step 2. Set Your Promotional Assumptions
 
 Adjust the trade discount, expected sales uplift and estimated
 forward-buying percentage to model your promotion.
 
-![Promotional Assumptions](assets/promo-inputs.png)
+![Promotional Assumptions](Assets/promo-inputs.png)
 
 ### Step 3. Review Your Results
 
 Explore the dashboard to see how your promotion affects revenue,
 profitability, ROI and break-even volume.
 
-![Simulator Dashboard](assets/dashboard.png)
+![Simulator Dashboard](Assets/dashboard.png)
 
 > [!TIP]
 > Try changing one variable at a time to see how each assumption
