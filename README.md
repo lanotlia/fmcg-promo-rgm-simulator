@@ -175,6 +175,26 @@ profitability, ROI and break-even volume.
 
 ---
 
+## 07. Automated Reporting
+
+Once you've completed your simulation, you can download your
+results in two formats without manually creating reports.
+
+### Excel Report
+
+For detailed financial analysis, further calculations and record-keeping.
+
+![Excel Report Preview](assets/excel-report.png)
+
+### PowerPoint Presentation
+
+For presenting key findings and promotional recommendations
+to management and stakeholders.
+
+![PowerPoint Report Preview](assets/powerpoint-report.png)
+
+---
+
 > [!NOTE]
 > This is an independent portfolio project developed after my internship.
 > Bloom Beverages Nigeria, Ada and Amaka are fictional.
