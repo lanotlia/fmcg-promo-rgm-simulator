@@ -141,7 +141,7 @@ with tab_single:
             f"Scope: {r['Territory_Group']} ({r['Region']}) | {r['Category']} - {r['Brand']} | {r['Channel']}",
             f"Net Volume Uplift: {r['Baseline_Cases']:,.0f} to {r['Promo_Cases']:,.0f} cases ({r['Net_Uplift_Pct']:.2f}% true growth after {hoarding_dip_pct}% hoarding adjustment).",
             f"Financial Waterfall: Promo NSR = ₦{r['Promo_NSR']:,.2f} | Total Trade Spend = ₦{r['Total_Trade_Spend']:,.2f}.",
-            f"Bottom-Line Impact: Net Profit changed by ₦{r['Net_Profit_Impact']:+,.2f} (Promo ROI: {r['Promo_ROI_Pct']:.2f}%).",
+            f"Bottom-Line Impact: Net Profit changed by {'-' if r['Net_Profit_Impact'] < 0 else '+'}₦{abs(r['Net_Profit_Impact']):,.2f} (Promo ROI: {r['Promo_ROI_Pct']:.2f}%).",
             f"Break-Even Target: Requires {be_text} net uplift to protect baseline profit."
         ]
         for b in bullets:
@@ -215,9 +215,9 @@ with tab_single:
         ],
         "Variance": [
             f"{res['Promo_Cases'] - res['Baseline_Cases']:+,.0f}",
-            f"₦{res['Promo_NSR'] - res['Base_NSR']:+,.2f}",
-            f"₦{res['Total_Trade_Spend']:+,.2f}",
-            f"₦{res['Net_Profit_Impact']:+,.2f}"
+            f"{'-' if (res['Promo_NSR'] - res['Base_NSR']) < 0 else '+'}₦{abs(res['Promo_NSR'] - res['Base_NSR']):,.2f}",
+            f"+₦{res['Total_Trade_Spend']:,.2f}",
+            f"{'-' if res['Net_Profit_Impact'] < 0 else '+'}₦{abs(res['Net_Profit_Impact']):,.2f}"
         ]
     })
     st.dataframe(waterfall_df, width="stretch", hide_index=True)
