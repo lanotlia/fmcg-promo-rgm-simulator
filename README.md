@@ -1,6 +1,6 @@
 # FMCG Promotion Profitability Simulator
 
-![Project Banner](assets/banner.png)
+![Project Banner](Assets/banner.png)
 
 ### Can selling more actually make you less money?
 
@@ -143,6 +143,37 @@ transferring analytical findings into Excel reports and
 PowerPoint presentations.
 
 So, I built an application that does both.
+
+## 05. How to Use the Simulator
+
+[**Open the Simulator →**](https://fmcg-promo-rgm-simulator.streamlit.app/)
+
+### Step 1. Enter Your Baseline Data
+
+Enter your normal weekly sales volume, selling price, variable
+cost per case and fixed promotional expenses.
+
+![Baseline Data Inputs](assets/baseline-inputs.png)
+
+### Step 2. Set Your Promotional Assumptions
+
+Adjust the trade discount, expected sales uplift and estimated
+forward-buying percentage to model your promotion.
+
+![Promotional Assumptions](assets/promo-inputs.png)
+
+### Step 3. Review Your Results
+
+Explore the dashboard to see how your promotion affects revenue,
+profitability, ROI and break-even volume.
+
+![Simulator Dashboard](assets/dashboard.png)
+
+> [!TIP]
+> Try changing one variable at a time to see how each assumption
+> affects profitability.
+
+---
 
 > [!NOTE]
 > This is an independent portfolio project developed after my internship.
