@@ -94,9 +94,9 @@ tab_single, tab_batch = st.tabs([
 with tab_single:
     st.sidebar.markdown("### 1. Territory & OBPPC Scope")
     territory_group = st.sidebar.selectbox("Territory Division", list(TERRITORY_MAP.keys()))
-    region = st.sidebar.selectbox("Region", TERRITORY_MAP[territory_group])
+    region = st.sidebar.selectbox("Region", TERRITORY_MAP[territory_group], key=f"reg_{territory_group}")
     category = st.sidebar.selectbox("Category", list(CATEGORY_BRAND_MAP.keys()))
-    brand = st.sidebar.selectbox("Brand", CATEGORY_BRAND_MAP[category])
+    brand = st.sidebar.selectbox("Brand", CATEGORY_BRAND_MAP[category], key=f"brd_{category}")
     channel = st.sidebar.selectbox("Channel", CHANNELS)
     pack_size = st.sidebar.selectbox("Pack Size", PACK_SIZES, index=2)
 
