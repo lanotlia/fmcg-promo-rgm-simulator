@@ -43,6 +43,7 @@ def evaluate_single_promo(promo: PromoScenario) -> dict:
     return evaluate_batch_dataframe(df).iloc[0].to_dict()
 
 def evaluate_batch_dataframe(df: pd.DataFrame) -> pd.DataFrame:
+    """Vectorized v2 RGM engine: models Promo Week shipments + Post-Promo hoarding dip separately."""
     required_cols = [
         "Region", "Channel", "Pack_Size", "Baseline_Cases",
         "Sticker_Price", "COGS_Per_Case", "Discount_Pct", "Expected_Uplift_Pct"
@@ -53,7 +54,7 @@ def evaluate_batch_dataframe(df: pd.DataFrame) -> pd.DataFrame:
 
     out = df.copy()
     if "Territory_Group" not in out.columns:
-        gl_regions = {"Lagos Central", "Lagos Mainland", "Lagos Rural (Hinterland)", "West"}
+        gl_regions = {"Lagos", "Lagos Central", "Lagos Mainland", "Lagos Rural (Hinterland)", "West"}
         out["Territory_Group"] = np.where(out["Region"].isin(gl_regions), "Greater Lagos", "Greater Nigeria")
     if "Category" not in out.columns:
         out["Category"] = "Core Sparkling"
@@ -63,22 +64,28 @@ def evaluate_batch_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     out["Fixed_Promo_Cost"] = out.get("Fixed_Promo_Cost", 0).fillna(0)
     out["Hoarding_Dip_Pct"] = out.get("Hoarding_Dip_Pct", 0).fillna(0)
 
-    # 1. Baseline Financials
+    # 1. Baseline Financials (Normal Week)
     out["Base_NSR"] = out["Baseline_Cases"] * out["Sticker_Price"]
     out["Base_Profit"] = out["Base_NSR"] - (out["Baseline_Cases"] * out["COGS_Per_Case"])
 
-    # 2. Fragmented Trade Adjustment
-    out["Net_Uplift_Pct"] = np.maximum(0.0, out["Expected_Uplift_Pct"] - out["Hoarding_Dip_Pct"])
-    out["Promo_Cases"] = out["Baseline_Cases"] * (1 + out["Net_Uplift_Pct"] / 100.0)
+    # 2. Two-Period Volume Accounting (Shipped Promo Volume vs. Post-Promo Hoarding Dip)
+    gross_promo_cases = out["Baseline_Cases"] * (1 + out["Expected_Uplift_Pct"] / 100.0)
+    hoarded_cases = out["Baseline_Cases"] * (out["Hoarding_Dip_Pct"] / 100.0)
+    out["Net_Uplift_Pct"] = out["Expected_Uplift_Pct"] - out["Hoarding_Dip_Pct"]  # Uncapped net cycle uplift
+    out["Promo_Cases"] = gross_promo_cases - hoarded_cases  # Net incremental cycle volume
 
-    # 3. Promo Financials
-    promo_gross = out["Promo_Cases"] * out["Sticker_Price"]
-    discount_spend = promo_gross * (out["Discount_Pct"] / 100.0)
-    out["Promo_NSR"] = promo_gross - discount_spend
+    # 3. Promo Financials (Discount applies to ALL gross promo cases shipped in Week 1)
+    promo_gross_rev = gross_promo_cases * out["Sticker_Price"]
+    discount_spend = promo_gross_rev * (out["Discount_Pct"] / 100.0)
+    out["Promo_NSR"] = (out["Promo_Cases"] * out["Sticker_Price"]) - discount_spend
     out["Total_Trade_Spend"] = discount_spend + out["Fixed_Promo_Cost"]
-    out["Promo_Profit"] = out["Promo_NSR"] - (out["Promo_Cases"] * out["COGS_Per_Case"]) - out["Fixed_Promo_Cost"]
 
-    # 4. ROI & Break-Even Thresholds
+    # Week 1 Profit minus Lost Full-Margin Profit from Week 2 Hoarding Dip
+    week1_profit = (promo_gross_rev - discount_spend) - (gross_promo_cases * out["COGS_Per_Case"]) - out["Fixed_Promo_Cost"]
+    lost_dip_profit = hoarded_cases * (out["Sticker_Price"] - out["COGS_Per_Case"])
+    out["Promo_Profit"] = week1_profit - lost_dip_profit
+
+    # 4. ROI & Break-Even Thresholds (Accounting for full discount + hoarding leakage)
     out["Net_Profit_Impact"] = out["Promo_Profit"] - out["Base_Profit"]
     out["Promo_ROI_Pct"] = np.where(
         out["Total_Trade_Spend"] > 0,
@@ -87,16 +94,23 @@ def evaluate_batch_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     )
 
     promo_unit_margin = (out["Sticker_Price"] * (1 - out["Discount_Pct"] / 100.0)) - out["COGS_Per_Case"]
-    breakeven_cases = np.where(
-        promo_unit_margin > 0,
-        (out["Base_Profit"] + out["Fixed_Promo_Cost"]) / promo_unit_margin,
-        np.nan
-    )
-    out["Breakeven_Cases"] = breakeven_cases
-    out["Breakeven_Uplift_Pct"] = ((breakeven_cases - out["Baseline_Cases"]) / out["Baseline_Cases"]) * 100.0
-    out["Status"] = np.where(out["Promo_ROI_Pct"] > 0, "✅ Profitable", "⚠️ Margin Dilutive")
+    discount_per_case = out["Sticker_Price"] * (out["Discount_Pct"] / 100.0)
+    if isinstance(promo_unit_margin, pd.Series):
+        # Total profit needed = Base_Profit + Fixed_Cost + Lost_Dip_Profit + Discount_On_Hoarded_Cases
+        required_gross_cases = np.where(
+            promo_unit_margin > 0,
+            (out["Base_Profit"] + out["Fixed_Promo_Cost"] + lost_dip_profit + (hoarded_cases * discount_per_case)) / promo_unit_margin,
+            np.nan
+        )
+    else:
+        required_gross_cases = (out["Base_Profit"] + out["Fixed_Promo_Cost"] + lost_dip_profit + (hoarded_cases * discount_per_case)) / promo_unit_margin if promo_unit_margin > 0 else np.nan
 
-    # Clean rounding for presentation
+    out["Breakeven_Cases"] = required_gross_cases - hoarded_cases
+    out["Breakeven_Uplift_Pct"] = ((out["Breakeven_Cases"] - out["Baseline_Cases"]) / out["Baseline_Cases"]) * 100.0
+    out["Status"] = np.where(out["Promo_ROI_Pct"] > 0, "Profitable", "Unprofitable")
+
     round_cols = ["Base_NSR", "Promo_NSR", "Total_Trade_Spend", "Base_Profit", "Promo_Profit", "Net_Profit_Impact", "Promo_Cases", "Breakeven_Cases"]
+    out[round_cols] = out[round_cols].round(0)
+    out[["Net_Uplift_Pct", "Breakeven_Uplift_Pct", "Promo_ROI_Pct"]] = out[["Net_Uplift_Pct", "Breakeven_Uplift_Pct", "Promo_ROI_Pct"]].round(2)
 
     return out
